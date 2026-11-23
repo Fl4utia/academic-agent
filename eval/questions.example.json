@@ -1,0 +1,32 @@
+[
+  {
+    "question": "¿Cuál es el objetivo principal del survey?",
+    "expected_pages": [1, 2],
+    "keywords": ["survey", "review"]
+  },
+  {
+    "question": "¿Qué taxonomía proponen los autores para clasificar los enfoques?",
+    "expected_pages": [4, 5],
+    "keywords": ["taxonomy"]
+  },
+  {
+    "question": "¿Qué muestra la Figura 1?",
+    "expected_pages": [3],
+    "keywords": []
+  },
+  {
+    "question": "¿Qué datasets o benchmarks se comparan en la tabla de resultados?",
+    "expected_pages": [10, 11],
+    "keywords": []
+  },
+  {
+    "question": "¿Cuáles son los retos abiertos y líneas futuras que mencionan?",
+    "expected_pages": [18, 19],
+    "keywords": ["challenge", "future"]
+  },
+  {
+    "question": "¿El artículo habla sobre recetas de cocina?",
+    "expected_pages": [],
+    "keywords": ["no"]
+  }
+]

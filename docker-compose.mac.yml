@@ -1,0 +1,112 @@
+name: academic-agent
+
+# ══════════════════════════════════════════════════════════════════════════
+# Apple Silicon (M1/M2/M3) · 8 GB RAM
+# ──────────────────────────────────────────────────────────────────────────
+# • Ollama corre NATIVO en Mac (accede a Metal GPU).
+#   Los contenedores lo alcanzan vía host.docker.internal:11434
+# • vLLM se omite (requiere CUDA).  Ollama sirve tanto el LLM como
+#   los embeddings (nomic-embed-text) mediante su API OpenAI-compatible.
+# • OpenSearch y Redis con heap reducido para 8 GB de RAM unificada.
+#
+# Uso:
+#   docker compose -f docker-compose.mac.yml --env-file .env.mac <cmd>
+# ══════════════════════════════════════════════════════════════════════════
+
+services:
+  # ---------------------------------------------------------------- datos
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agent}
+      POSTGRES_DB: agent
+    volumes: [pg_data:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agent"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes: [redis_data:/data]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  opensearch:
+    image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-2.19.1}
+    environment:
+      discovery.type: single-node
+      bootstrap.memory_lock: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m   # reducido (8 GB unif.)
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes: [os_data:/usr/share/opensearch/data]
+    ports: ["9200:9200"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -qv '\"status\":\"red\"'"]
+      interval: 10s
+      retries: 30
+
+  opensearch-dashboards:
+    profiles: ["tools"]
+    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_VERSION:-2.19.1}
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+    ports: ["5601:5601"]
+    depends_on: [opensearch]
+
+  # ----------------------------------------------------------------- app
+  backend:
+    build: ./backend
+    env_file: .env.mac
+    volumes: ["./data:/data"]
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      opensearch: { condition: service_healthy }
+    restart: unless-stopped
+
+  ingest:
+    profiles: ["ingest"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.ingest
+    env_file: .env.mac
+    volumes:
+      - ./data:/data
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      opensearch: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+  ngrok:
+    profiles: ["public"]
+    image: ngrok/ngrok:latest
+    command: ["http", "frontend:80", "--log", "stdout"]
+    env_file: .env.mac
+    ports: ["4040:4040"]
+    depends_on: [frontend]
+
+volumes:
+  pg_data:
+  redis_data:
+  os_data:
+  hf_cache:

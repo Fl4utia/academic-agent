@@ -1,0 +1,10 @@
+# Imagen separada (pesada) solo para la ingesta con Docling.
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 HF_HOME=/root/.cache/huggingface
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt requirements-ingest.txt ./
+RUN pip install -r requirements-ingest.txt
+COPY app ./app
+CMD ["python", "-m", "app.ingest", "--help"]

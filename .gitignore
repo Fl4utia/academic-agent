@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+**/.DS_Store
+node_modules/
+dist/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+data/processed/*
+!data/processed/figures/
+data/processed/figures/*
+!data/processed/figures/.gitkeep
+data/papers/*.pdf
+eval/results.csv

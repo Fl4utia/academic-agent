@@ -1,0 +1,189 @@
+name: academic-agent
+
+# Reserva de GPU NVIDIA (requiere NVIDIA Container Toolkit)
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+x-hf: &hf
+  environment:
+    HF_TOKEN: ${HF_TOKEN:-}
+    HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+  volumes:
+    - hf_cache:/root/.cache/huggingface
+
+services:
+  # ---------------------------------------------------------------- datos
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agent}
+      POSTGRES_DB: agent
+    volumes: [pg_data:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d agent"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    volumes: [redis_data:/data]
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  opensearch:
+    image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-2.19.1}
+    environment:
+      discovery.type: single-node
+      bootstrap.memory_lock: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes: [os_data:/usr/share/opensearch/data]
+    ports: ["9200:9200"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -qv '\"status\":\"red\"'"]
+      interval: 10s
+      retries: 30
+
+  opensearch-dashboards:
+    profiles: ["tools"]
+    image: opensearchproject/opensearch-dashboards:${OPENSEARCH_VERSION:-2.19.1}
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+    ports: ["5601:5601"]
+    depends_on: [opensearch]
+
+  # --------------------------------------------------------------- modelos
+  ollama:
+    <<: *gpu
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-16384}
+      OLLAMA_KEEP_ALIVE: 24h
+    volumes: [ollama_data:/root/.ollama]
+    ports: ["11434:11434"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 30
+
+  ollama-pull:  # descarga el modelo una sola vez y termina
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${LLM_MODEL:-nemotron-3-nano}"]
+    depends_on:
+      ollama: { condition: service_healthy }
+    restart: "no"
+
+  vllm-embed:
+    <<: [*gpu, *hf]
+    image: vllm/vllm-openai:${VLLM_VERSION:-latest}
+    command: >
+      --model ${EMBED_MODEL:-nvidia/Nemotron-3-Embed-1B-BF16}
+      --runner pooling
+      --trust-remote-code
+      --max-model-len 8192
+      --gpu-memory-utilization ${EMBED_GPU_UTIL:-0.12}
+    ipc: host
+    ports: ["8001:8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      retries: 60
+
+  vllm-vlm:  # solo se usa durante la ingesta para describir figuras
+    <<: [*gpu, *hf]
+    profiles: ["ingest"]
+    image: vllm/vllm-openai:${VLLM_VERSION:-latest}
+    command: >
+      --model ${VLM_MODEL:-Qwen/Qwen2.5-VL-7B-Instruct}
+      --max-model-len 8192
+      --limit-mm-per-prompt '{"image":1}'
+      --gpu-memory-utilization ${VLM_GPU_UTIL:-0.55}
+    ipc: host
+    ports: ["8002:8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      retries: 80
+
+  vllm-rerank:  # opcional
+    <<: [*gpu, *hf]
+    profiles: ["rerank"]
+    image: vllm/vllm-openai:${VLLM_VERSION:-latest}
+    command: >
+      --model ${RERANK_MODEL:-nvidia/llama-nemotron-rerank-1b-v2}
+      --runner pooling
+      --trust-remote-code
+      --max-model-len 8192
+      --gpu-memory-utilization ${RERANK_GPU_UTIL:-0.12}
+    ipc: host
+    ports: ["8003:8000"]
+
+  # ----------------------------------------------------------------- app
+  backend:
+    build: ./backend
+    env_file: .env
+    volumes: ["./data:/data"]
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      opensearch: { condition: service_healthy }
+    restart: unless-stopped
+
+  ingest:
+    <<: *hf
+    profiles: ["ingest"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.ingest
+    env_file: .env
+    volumes:
+      - ./data:/data
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      opensearch: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      vllm-embed: { condition: service_healthy }
+      vllm-vlm: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+  ngrok:
+    profiles: ["public"]
+    image: ngrok/ngrok:latest
+    command: ["http", "frontend:80", "--log", "stdout"]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    ports: ["4040:4040"]   # inspector: http://localhost:4040
+    depends_on: [frontend]
+
+volumes:
+  pg_data:
+  redis_data:
+  os_data:
+  ollama_data:
+  hf_cache:
