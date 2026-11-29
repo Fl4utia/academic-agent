@@ -96,6 +96,20 @@ docker compose --profile public up -d ngrok
 curl -s localhost:4040/api/tunnels | python3 -c "import sys,json;print(json.load(sys.stdin)['tunnels'][0]['public_url'])"
 ```
 
+### Volver a levantar la app (después de reiniciar la Mac / antes de la demo)
+
+Los modelos, el índice y la base de datos persisten en volúmenes, así que basta con:
+
+```bash
+colima start --cpu 8 --memory 14       # VM de Docker
+ollama serve &                         # LLM con GPU Metal (o: brew services start ollama)
+docker compose up -d                   # todo el stack (la ingesta se omite si ya hay datos)
+docker compose --profile public up -d ngrok
+docker compose logs ngrok | grep url=  # URL pública (en el plan gratis puede cambiar) · o http://localhost:4040
+```
+
+Verifica con `curl -s localhost:8000/api/health`: todos los servicios deben salir en `"ok"`. Para apagar todo: `docker compose --profile public down && colima stop`.
+
 Extras:
 - **Reranker:** `docker compose --profile rerank up -d vllm-rerank`, `RERANK_ENABLED=true` en `.env` y `docker compose up -d backend`.
 - **OpenSearch Dashboards:** `docker compose --profile tools up -d opensearch-dashboards` → http://localhost:5601
