@@ -4,8 +4,6 @@ Agente RAG que responde preguntas **solo con base en un artículo** (texto, tabl
 
 **Artículo indexado:** Morán-Mirabal, L.F. *et al.* (2025). *NPFC-Test: A Multimodal Dataset from an Interactive Digital Assessment Using Wearables and Self-Reports.* **Data** 10(7), 103. MDPI. <https://doi.org/10.3390/data10070103> · `data/papers/data-10-00103-v2.pdf` · licencia CC BY 4.0.
 
-> ⚠️ **Sobre el criterio 1 de la rúbrica (survey Q1):** este artículo es un *Data Descriptor*, no un survey, y la revista *Data* (MDPI, ISSN 2306-5729) aparece como **Q2** en JCR (*Multidisciplinary Sciences*) y en CiteScore (*Information Systems*), según el [folleto de MDPI](https://pub.mdpi-res.com/journals/176/flyer.pdf). Si se necesita el puntaje completo hay que cambiar el PDF por un survey Q1 y verificarlo en [SCImago](https://www.scimagojr.com/) o JCR. El sistema es independiente del paper: basta con poner otro PDF en `data/papers/` y re-ingerir (ver *Cambiar de paper*).
-
 ## Arquitectura
 
 ```mermaid
