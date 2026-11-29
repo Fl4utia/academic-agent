@@ -1,0 +1,298 @@
+{
+ "summary": [
+  {
+   "lang": "es",
+   "config": "BM25 (léxica)",
+   "hit@1": 0.1,
+   "hit@3": 0.4,
+   "hit@6": 0.45,
+   "mrr": 0.229,
+   "avg_ms": 7
+  },
+  {
+   "lang": "es",
+   "config": "kNN (vectorial)",
+   "hit@1": 0.8,
+   "hit@3": 0.95,
+   "hit@6": 0.95,
+   "mrr": 0.867,
+   "avg_ms": 11
+  },
+  {
+   "lang": "es",
+   "config": "Híbrida RRF",
+   "hit@1": 0.25,
+   "hit@3": 0.7,
+   "hit@6": 0.9,
+   "mrr": 0.491,
+   "avg_ms": 15
+  },
+  {
+   "lang": "es",
+   "config": "Híbrida RRF + rerank",
+   "hit@1": 0.7,
+   "hit@3": 0.95,
+   "hit@6": 0.95,
+   "mrr": 0.817,
+   "avg_ms": 8835
+  },
+  {
+   "lang": "en",
+   "config": "BM25 (léxica)",
+   "hit@1": 0.9,
+   "hit@3": 0.95,
+   "hit@6": 0.95,
+   "mrr": 0.917,
+   "avg_ms": 6
+  },
+  {
+   "lang": "en",
+   "config": "kNN (vectorial)",
+   "hit@1": 0.85,
+   "hit@3": 0.95,
+   "hit@6": 0.95,
+   "mrr": 0.9,
+   "avg_ms": 108
+  },
+  {
+   "lang": "en",
+   "config": "Híbrida RRF",
+   "hit@1": 0.9,
+   "hit@3": 0.95,
+   "hit@6": 0.95,
+   "mrr": 0.925,
+   "avg_ms": 13
+  },
+  {
+   "lang": "en",
+   "config": "Híbrida RRF + rerank",
+   "hit@1": 0.75,
+   "hit@3": 0.9,
+   "hit@6": 0.95,
+   "mrr": 0.829,
+   "avg_ms": 8056
+  }
+ ],
+ "per_question": {
+  "q01": {
+   "question": "¿Qué es el dataset NPFC-Test y en qué institución se creó?",
+   "es:BM25 (léxica)": 3,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 1,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q02": {
+   "question": "¿Qué significan las siglas NPFC?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": null,
+   "es:Híbrida RRF": null,
+   "es:Híbrida RRF + rerank": null,
+   "en:BM25 (léxica)": null,
+   "en:kNN (vectorial)": null,
+   "en:Híbrida RRF": null,
+   "en:Híbrida RRF + rerank": null
+  },
+  "q03": {
+   "question": "¿Cuánto dura la prueba digital y en cuántas secciones está dividida?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 2,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 3,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 2,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q04": {
+   "question": "¿Qué dispositivos multimodales se utilizaron en el experimento?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 2,
+   "es:Híbrida RRF + rerank": 2,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q05": {
+   "question": "¿Cuántos participantes hubo y cuál fue su edad promedio?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 2,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q06": {
+   "question": "¿Qué porcentaje de los participantes usaba lentes durante la sesión y cuál fue la distribución por género?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 4,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q07": {
+   "question": "¿Qué preguntas de autorreporte se hacían después de cada tarea y con qué escala se respondían?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 6,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q08": {
+   "question": "¿En qué consiste la tarea de matemáticas del NPFC-Test?",
+   "es:BM25 (léxica)": 3,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 2,
+   "es:Híbrida RRF + rerank": 2,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q09": {
+   "question": "¿Qué estímulo auditivo se utilizó y cuánto duró?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 3,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q10": {
+   "question": "¿Cuáles son las preguntas de investigación que plantea el artículo?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 5,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q11": {
+   "question": "¿Qué aplicación se usó para grabar los datos de la diadema Muse 2 y con qué frecuencia medía?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 2,
+   "es:Híbrida RRF": 3,
+   "es:Híbrida RRF + rerank": 2,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 2,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 2
+  },
+  "q12": {
+   "question": "¿Cómo se procesó la actividad electrodérmica (EDA) del EmbracePlus?",
+   "es:BM25 (léxica)": 1,
+   "es:kNN (vectorial)": 2,
+   "es:Híbrida RRF": 2,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q13": {
+   "question": "¿Cómo se obtuvo la frecuencia cardiaca de los participantes?",
+   "es:BM25 (léxica)": 2,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 1,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q14": {
+   "question": "¿Qué algoritmos de Py-Feat se usaron para detectar emociones y qué emociones detectan?",
+   "es:BM25 (léxica)": 1,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 1,
+   "es:Híbrida RRF + rerank": 3,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 2
+  },
+  "q15": {
+   "question": "¿Con qué configuración se grabó el video de la Azure Kinect?",
+   "es:BM25 (léxica)": 3,
+   "es:kNN (vectorial)": 3,
+   "es:Híbrida RRF": 3,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 2,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 3
+  },
+  "q16": {
+   "question": "¿Cómo se sincronizaron y fusionaron los datos de los distintos dispositivos?",
+   "es:BM25 (léxica)": 3,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 5,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q17": {
+   "question": "¿En qué condiciones ambientales se realizó el experimento?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 2,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q18": {
+   "question": "¿Qué muestra la Figura 2 del artículo?",
+   "es:BM25 (léxica)": 2,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 1,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q19": {
+   "question": "¿Qué aparece en la Figura 1?",
+   "es:BM25 (léxica)": 4,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": 1,
+   "es:Híbrida RRF + rerank": 1,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 1
+  },
+  "q20": {
+   "question": "¿Dónde se puede acceder al dataset completo?",
+   "es:BM25 (léxica)": null,
+   "es:kNN (vectorial)": 1,
+   "es:Híbrida RRF": null,
+   "es:Híbrida RRF + rerank": 2,
+   "en:BM25 (léxica)": 1,
+   "en:kNN (vectorial)": 1,
+   "en:Híbrida RRF": 1,
+   "en:Híbrida RRF + rerank": 4
+  }
+ }
+}
