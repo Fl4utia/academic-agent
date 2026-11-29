@@ -61,24 +61,58 @@ def make_chunker():
         return HybridChunker(tokenizer=tok, merge_peers=True)
     except Exception as exc:
         log.warning("Tokenizer del modelo de embeddings no disponible (%s); uso el default.", exc)
-        return HybridChunker(merge_peers=True)
+        return HybridChunker(max_tokens=settings.chunk_max_tokens, merge_peers=True)
 
 
 def text_chunks(doc, doc_name: str) -> list[dict]:
+    """Chunking jerárquico: HybridChunker respeta secciones y guarda encabezados y páginas.
+
+    Las tablas se indexan aparte (ver table_chunks) para conservar su caption y estructura,
+    así que aquí se omiten los chunks que solo contienen tablas.
+    """
     chunker = make_chunker()
     out = []
     for i, ch in enumerate(chunker.chunk(dl_doc=doc)):
+        labels = {str(getattr(it, "label", "")).lower() for it in ch.meta.doc_items}
+        if labels and all("table" in l for l in labels):
+            continue
         pages = sorted({p.page_no for it in ch.meta.doc_items for p in (it.prov or [])})
-        labels = {str(getattr(it, "label", "")) for it in ch.meta.doc_items}
+        headings = ch.meta.headings or []
         out.append({
             "chunk_id": f"{doc_name}-t{i}",
             "doc": doc_name,
-            "type": "table" if any("table" in l for l in labels) else "text",
+            "type": "text",
             "text": chunker.contextualize(chunk=ch),
-            "headings": " > ".join(ch.meta.headings or []),
+            "headings": " > ".join(headings),
+            "section": headings[0] if headings else "",
             "caption": "",
             "page": pages[0] if pages else None,
             "pages": pages,
+            "image_path": None,
+        })
+    return out
+
+
+def table_chunks(doc, doc_name: str) -> list[dict]:
+    """Cada tabla como un chunk: caption + tabla en Markdown (Docling TableFormer)."""
+    out = []
+    for i, tbl in enumerate(doc.tables):
+        page = tbl.prov[0].page_no if tbl.prov else None
+        caption = tbl.caption_text(doc) or ""
+        try:
+            md = tbl.export_to_markdown(doc=doc)
+        except TypeError:
+            md = tbl.export_to_markdown()
+        out.append({
+            "chunk_id": f"{doc_name}-tab{i}",
+            "doc": doc_name,
+            "type": "table",
+            "text": f"[Tabla, página {page}]\nCaption: {caption}\n{md}",
+            "headings": caption,
+            "section": "",
+            "caption": caption,
+            "page": page,
+            "pages": [page] if page else [],
             "image_path": None,
         })
     return out
@@ -125,7 +159,8 @@ def figure_chunks(doc, doc_name: str, client: httpx.Client, use_vlm: bool) -> li
             "doc": doc_name,
             "type": "figure",
             "text": f"[Figura, página {page}]\nCaption: {caption}\nDescripción: {description}".strip(),
-            "headings": "",
+            "headings": caption,
+            "section": "",
             "caption": caption,
             "page": page,
             "pages": [page] if page else [],
@@ -165,6 +200,7 @@ def ensure_index(os_client: OpenSearch, dim: int, recreate: bool):
             "type": {"type": "keyword"},
             "text": {"type": "text", "analyzer": settings.text_analyzer},
             "headings": {"type": "text", "analyzer": settings.text_analyzer},
+            "section": {"type": "keyword"},
             "caption": {"type": "text", "analyzer": settings.text_analyzer},
             "page": {"type": "integer"},
             "pages": {"type": "integer"},
@@ -207,22 +243,34 @@ def main():
     ap.add_argument("pdfs", nargs="+", type=Path)
     ap.add_argument("--recreate", action="store_true", help="borra y recrea el índice")
     ap.add_argument("--no-vlm", action="store_true", help="no describir figuras con Qwen2.5-VL")
+    ap.add_argument("--if-empty", action="store_true",
+                    help="no hace nada si el índice ya tiene documentos (para `docker compose up`)")
     args = ap.parse_args()
 
     os_client = OpenSearch(hosts=[settings.opensearch_url], use_ssl=False, verify_certs=False)
+    if args.if_empty and os_client.indices.exists(index=settings.opensearch_index) \
+            and os_client.count(index=settings.opensearch_index)["count"] > 0:
+        log.info("El índice %s ya tiene datos; omito la ingesta.", settings.opensearch_index)
+        return
+    pdfs = []
+    for p in args.pdfs:
+        pdfs.extend(sorted(p.glob("*.pdf")) if p.is_dir() else [p])
+    if not pdfs:
+        raise SystemExit("No encontré PDFs para ingerir.")
     client = httpx.Client(timeout=300)
     PROCESSED.mkdir(parents=True, exist_ok=True)
     first = True
 
-    for pdf in args.pdfs:
+    for pdf in pdfs:
         doc_name = re.sub(r"[^a-zA-Z0-9_-]", "_", pdf.stem)[:60]
         doc = convert(pdf)
         (PROCESSED / f"{doc_name}.md").write_text(doc.export_to_markdown(), encoding="utf-8")
 
         chunks = text_chunks(doc, doc_name)
+        tables = table_chunks(doc, doc_name)
         figs = figure_chunks(doc, doc_name, client, use_vlm=not args.no_vlm)
-        all_chunks = chunks + figs
-        log.info("%s: %d chunks de texto/tablas, %d figuras", pdf.name, len(chunks), len(figs))
+        all_chunks = chunks + tables + figs
+        log.info("%s: %d chunks de texto, %d tablas, %d figuras", pdf.name, len(chunks), len(tables), len(figs))
 
         vecs = embed_texts(client, [c["text"] for c in all_chunks])
         ensure_index(os_client, len(vecs[0]), recreate=args.recreate and first)
@@ -238,7 +286,7 @@ def main():
         save_document({
             "filename": pdf.name, "title": doc_name,
             "pages": len(doc.pages) if hasattr(doc, "pages") else None,
-            "chunks": len(chunks), "figures": len(figs), "tables": len(doc.tables),
+            "chunks": len(all_chunks), "figures": len(figs), "tables": len(tables),
         })
 
     clear_answer_cache()

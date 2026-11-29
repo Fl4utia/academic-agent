@@ -133,7 +133,11 @@ services:
       --runner pooling
       --trust-remote-code
       --max-model-len 8192
+      --chat-template /templates/nemotron-rerank.jinja
       --gpu-memory-utilization ${RERANK_GPU_UTIL:-0.12}
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+      - ./vllm:/templates:ro
     ipc: host
     ports: ["8003:8000"]
 

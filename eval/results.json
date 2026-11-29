@@ -1,0 +1,643 @@
+[
+ {
+  "id": "q01",
+  "category": "texto",
+  "question": "¿Qué es el dataset NPFC-Test y en qué institución se creó?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   1
+  ],
+  "searches": [
+   "NPFC-Test dataset and institution"
+  ],
+  "latency_s": 15.57,
+  "ttft_s": 11.97,
+  "retrieval_ms": 265,
+  "llm_ms": 15284,
+  "input_tokens": 2514,
+  "output_tokens": 93,
+  "answer": "El dataset NPFC-Test es un conjunto de datos multimodal obtenido de una evaluación interactiva digital que utiliza wearables y autorreportes. Fue creado en el Instituto para el Futuro de la Educación del Tecnológico de Monterrey, ubicado en Monterrey, México [p. 1].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y respeta los fragmentos proporcionados, sin agregar información no verificada."
+ },
+ {
+  "id": "q02",
+  "category": "texto",
+  "question": "¿Qué significan las siglas NPFC?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": false,
+  "cite_ok": false,
+  "keyword_recall": 0.67,
+  "cited_pages": [
+   8
+  ],
+  "searches": [
+   "NPFC stands for"
+  ],
+  "latency_s": 21.97,
+  "ttft_s": 19.21,
+  "retrieval_ms": 280,
+  "llm_ms": 21667,
+  "input_tokens": 2929,
+  "output_tokens": 74,
+  "answer": "NPFC stands for \"Neurophysiological and Psychological Functioning Capture\" as it refers to the NPFC-Test, a multimodal dataset that includes EEG, physiological signals, facial coding, and self-reports [p. 8].",
+  "faithfulness": 3,
+  "relevance": 5,
+  "correctness": 3,
+  "judge_comment": "La respuesta no coincide con los fragmentos proporcionados, que mencionan 'Neuronal, Physiological, and Facial Coding'. La relevancia es alta ya que responde a la pregunta, pero la precisión de la inf"
+ },
+ {
+  "id": "q03",
+  "category": "texto",
+  "question": "¿Cuánto dura la prueba digital y en cuántas secciones está dividida?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   3
+  ],
+  "searches": [
+   "how long does the NPFC-Test take and how many sections is it divided into"
+  ],
+  "latency_s": 25.01,
+  "ttft_s": 23.23,
+  "retrieval_ms": 353,
+  "llm_ms": 24623,
+  "input_tokens": 3318,
+  "output_tokens": 69,
+  "answer": "La prueba digital NPFC-Test dura 20 minutos y está dividida en 22 secciones [p. 3-4].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y relevante, y no añade información no respaldada por los fragmentos."
+ },
+ {
+  "id": "q04",
+  "category": "texto",
+  "question": "¿Qué dispositivos multimodales se utilizaron en el experimento?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   5,
+   7
+  ],
+  "searches": [
+   "What multimodal devices were used in the experiment"
+  ],
+  "latency_s": 29.83,
+  "ttft_s": 16.23,
+  "retrieval_ms": 56,
+  "llm_ms": 29739,
+  "input_tokens": 2205,
+  "output_tokens": 248,
+  "answer": "Los dispositivos multimodales utilizados en el experimento son:  - **EmbracePlus**: Un reloj inteligente colocado en la mano no dominante del participante, detrás del codo, según las recomendaciones de Empatica [p. 7]. - **Muse 2**: Un headband para EEG, que se instaló en la frente y detrás de las orejas del participante, asegurando una buena conexión con los electrodos. Antes de su instalación, se limpiaron estas áreas con solución salina [p. 7]. - **Gaming Headphones**: Auriculares cuidadosamente instalados en la cabeza del participante, asegurando que el Muse 3 headband permaneciera en la posición correcta y con buena conexión [p. 7].  Además, se mencionan otros dispositivos como un **Azure Kinect** (una cámara de profundidad) y **self-report questionnaires** (cuestionarios de autorreporte) [p. 5].",
+  "faithfulness": 3,
+  "relevance": 5,
+  "correctness": 3,
+  "judge_comment": "La respuesta incluye información correcta sobre los dispositivos utilizados, pero también menciona dispositivos que no son multimodales (auriculares y cuestionarios de autorreporte) y omite algunos di"
+ },
+ {
+  "id": "q05",
+  "category": "tabla",
+  "question": "¿Cuántos participantes hubo y cuál fue su edad promedio?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   5
+  ],
+  "searches": [
+   "number of participants and average age"
+  ],
+  "latency_s": 24.39,
+  "ttft_s": 21.62,
+  "retrieval_ms": 44,
+  "llm_ms": 24323,
+  "input_tokens": 2937,
+  "output_tokens": 72,
+  "answer": "- **Número de participantes**: 41 [p. 5, Tabla 2]. - **Edad promedio**: 23.2 años [p. 5, Tabla 2].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y directa, respaldada por los fragmentos proporcionados y coincide exactamente con la respuesta de referencia."
+ },
+ {
+  "id": "q06",
+  "category": "tabla",
+  "question": "¿Qué porcentaje de los participantes usaba lentes durante la sesión y cuál fue la distribución por género?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   5
+  ],
+  "searches": [
+   "percentage of participants using glasses during the session and gender distribution"
+  ],
+  "latency_s": 24.88,
+  "ttft_s": 19.9,
+  "retrieval_ms": 57,
+  "llm_ms": 24773,
+  "input_tokens": 2830,
+  "output_tokens": 116,
+  "answer": "- **Porcentaje de participantes que usaban lentes durante la sesión**: El 56% de los participantes usaba lentes durante la sesión [p. 5 | Tabla 2].  - **Distribución por género**: El 44% de los participantes eran mujeres y el 56% eran hombres [p. 5 | Tabla 2].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y relevante, y se basa directamente en los fragmentos proporcionados."
+ },
+ {
+  "id": "q07",
+  "category": "tabla",
+  "question": "¿Qué preguntas de autorreporte se hacían después de cada tarea y con qué escala se respondían?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 0.67,
+  "cited_pages": [
+   7
+  ],
+  "searches": [
+   "what self-report questions were asked after each task and with which scale were they answered"
+  ],
+  "latency_s": 37.43,
+  "ttft_s": 23.14,
+  "retrieval_ms": 62,
+  "llm_ms": 37343,
+  "input_tokens": 2973,
+  "output_tokens": 261,
+  "answer": "Después de cada tarea, se hacían tres preguntas de autorreporte, que se respondían utilizando una escala de cinco puntos. Estas preguntas evaluaban la alerta, el disfrute y la demanda cognitiva percibida durante la tarea. Las preguntas específicas eran:  1. **¿Cuánto te sentiste alerta durante la tarea?**      - Opciones de respuesta: Nada, Casi nada, Poco, Bastante, Mucho [p. 7].  2. **¿Cuánto disfrutaste la tarea?**      - Opciones de respuesta: Nada, Casi nada, Poco, Bastante, Mucho [p. 7].  3. **Esta tarea demandó un alto nivel de concentración y/o enfoque.**      - Opciones de respuesta: Strongly disagree (Strongly disagree), Disagree (Disagree), Neither agree nor disagree (Neither agree nor disagree), Agree (Agree), Strongly agree (Strongly agree) [p. 7].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y coherente con los fragmentos proporcionados, y responde directamente a la pregunta."
+ },
+ {
+  "id": "q08",
+  "category": "texto",
+  "question": "¿En qué consiste la tarea de matemáticas del NPFC-Test?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   5
+  ],
+  "searches": [
+   "math task in NPFC-Test"
+  ],
+  "latency_s": 27.61,
+  "ttft_s": 21.97,
+  "retrieval_ms": 317,
+  "llm_ms": 27274,
+  "input_tokens": 2944,
+  "output_tokens": 115,
+  "answer": "La tarea de matemáticas del NPFC-Test consiste en un ejercicio de habilidad matemática donde el usuario debe calcular la serie de números en orden descendente dentro de un máximo de un minuto. Por ejemplo, el usuario debe calcular la secuencia 128, 121, 114, 107, 100, etc. [p. 5].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y se basa en los fragmentos proporcionados."
+ },
+ {
+  "id": "q09",
+  "category": "texto",
+  "question": "¿Qué estímulo auditivo se utilizó y cuánto duró?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   6
+  ],
+  "searches": [
+   "auditory stimulus used and duration"
+  ],
+  "latency_s": 27.25,
+  "ttft_s": 24.27,
+  "retrieval_ms": 293,
+  "llm_ms": 26936,
+  "input_tokens": 3275,
+  "output_tokens": 75,
+  "answer": "- **Estímulo auditivo utilizado**: El himno de la institución [p. 6].   - **Duración del estímulo auditivo**: 2 minutos y 37 segundos [p. 6].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y concisa, respaldada por los fragmentos proporcionados, y directamente relacionada con la pregunta."
+ },
+ {
+  "id": "q10",
+  "category": "texto",
+  "question": "¿Cuáles son las preguntas de investigación que plantea el artículo?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   3
+  ],
+  "searches": [
+   "research questions"
+  ],
+  "latency_s": 31.4,
+  "ttft_s": 20.88,
+  "retrieval_ms": 32,
+  "llm_ms": 31350,
+  "input_tokens": 2965,
+  "output_tokens": 187,
+  "answer": "El artículo plantea las siguientes preguntas de investigación:  1. ¿La actividad facial del aprendiz está asociada con los niveles de valencia autoinformados en el NPFC-Test? [p. 3] 2. ¿La actividad fisiológica del aprendiz está asociada con los niveles de arousal autoinformados en el NPFC-Test? [p. 3] 3. ¿La actividad neuronal del aprendiz está asociada con los niveles de concentración autoinformados en el NPFC-Test? [p. 3] 4. ¿Los niveles de valencia y arousal autoinformados en el NPFC-Test están asociados con los estados emocionales inferidos por diversos algoritmos de codificación facial? [p. 3]",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 4,
+  "judge_comment": "La respuesta es relevante y directa a la pregunta, pero la pregunta 4 no es exactamente la misma que en la respuesta de referencia."
+ },
+ {
+  "id": "q11",
+  "category": "texto",
+  "question": "¿Qué aplicación se usó para grabar los datos de la diadema Muse 2 y con qué frecuencia medía?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   9,
+   11
+  ],
+  "searches": [
+   "application used to record data from Muse 2 headband and measurement frequency"
+  ],
+  "latency_s": 31.19,
+  "ttft_s": 25.33,
+  "retrieval_ms": 37,
+  "llm_ms": 31135,
+  "input_tokens": 3387,
+  "output_tokens": 126,
+  "answer": "La aplicación usada para grabar los datos de la diadema Muse 2 fue la aplicación **Mind Monitor** [p. 9]. Esta aplicación permitió la grabación de datos de actividad cerebral en forma de archivos CSV, junto con información adicional sobre el funcionamiento del dispositivo [p. 11]. La frecuencia de medición fue de aproximadamente **260 mediciones por segundo** [p. 9].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y respalda la información con los fragmentos proporcionados."
+ },
+ {
+  "id": "q12",
+  "category": "texto",
+  "question": "¿Cómo se procesó la actividad electrodérmica (EDA) del EmbracePlus?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   10,
+   11
+  ],
+  "searches": [
+   "how was the electrodermal activity (EDA) processed from EmbracePlus"
+  ],
+  "latency_s": 36.58,
+  "ttft_s": 23.99,
+  "retrieval_ms": 36,
+  "llm_ms": 36523,
+  "input_tokens": 3237,
+  "output_tokens": 230,
+  "answer": "La actividad electrodérmica (EDA) del EmbracePlus se procesó de la siguiente manera:  - La EDA se midió en microsiemens (µS) con una frecuencia de muestreo de 4 muestras por segundo [p. 10]. - Para adaptar la granularidad de los datos a la del estudio, se decidió agrupar las muestras de EDA por segundo, calculando el promedio de las 4 muestras por segundo para obtener 1 muestra por segundo [p. 10]. - Los datos de EDA se almacenaron en archivos Avro, que se procesaron utilizando la biblioteca Avro de Python, junto con otras bibliotecas como pandas y numpy [p. 10]. - Los datos de EDA se integraron en el conjunto de datos final al alinearlos con una marca de tiempo común [p. 11].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 4,
+  "judge_comment": "La respuesta es relevante y se basa en los fragmentos proporcionados, pero no menciona explícitamente la frecuencia de muestreo de 4 Hz."
+ },
+ {
+  "id": "q13",
+  "category": "texto",
+  "question": "¿Cómo se obtuvo la frecuencia cardiaca de los participantes?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   11
+  ],
+  "searches": [
+   "how was heart rate obtained from participants"
+  ],
+  "latency_s": 35.27,
+  "ttft_s": 25.3,
+  "retrieval_ms": 354,
+  "llm_ms": 34896,
+  "input_tokens": 3173,
+  "output_tokens": 172,
+  "answer": "La frecuencia cardiaca de los participantes se obtuvo a partir de los datos de Blood Volume Pulse (BVP), que se midieron mediante un sensor de photoplethysmography (PPG). El BVP mide los cambios en el volumen sanguíneo en las arterias y capilares, lo cual está relacionado con la frecuencia cardiaca y el flujo sanguíneo. A partir de los datos de BVP, se calculó la frecuencia cardiaca utilizando una biblioteca de Python llamada biosppy, que permite procesar señales fisiológicas y extraer características relevantes como la frecuencia cardiaca [p. 11].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es relevante y correcta, y todas las afirmaciones están respaldadas por los fragmentos proporcionados."
+ },
+ {
+  "id": "q14",
+  "category": "texto",
+  "question": "¿Qué algoritmos de Py-Feat se usaron para detectar emociones y qué emociones detectan?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": false,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   11
+  ],
+  "searches": [
+   "algorithms used in Py-Feat for emotion detection and the emotions detected"
+  ],
+  "latency_s": 40.75,
+  "ttft_s": 28.65,
+  "retrieval_ms": 70,
+  "llm_ms": 40647,
+  "input_tokens": 3144,
+  "output_tokens": 204,
+  "answer": "Los algoritmos de Py-Feat utilizados para detectar emociones en el artículo son \"resmasknet\" y \"svm\" [p. 11].   - **\"resmasknet\"**: Utiliza una red neuronal de máscara residual y devuelve una probabilidad para cada una de las emociones detectadas [p. 11]. - **\"svm\"**: Es un algoritmo de máquina de vectores de soporte (SVM) que indica si la emoción está detectada (1) o no está detectada (0) [p. 11].  Las emociones que se detectaron son: **angustia, desagrado, miedo, felicidad, tristeza, sorpresa y neutralidad** [p. 11].",
+  "faithfulness": 3,
+  "relevance": 5,
+  "correctness": 3,
+  "judge_comment": "La respuesta es relevante y se basa en los fragmentos proporcionados, pero contiene errores en la identificación de los algoritmos y las emociones."
+ },
+ {
+  "id": "q15",
+  "category": "texto",
+  "question": "¿Con qué configuración se grabó el video de la Azure Kinect?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   9
+  ],
+  "searches": [
+   "configuration of Azure Kinect video recording"
+  ],
+  "latency_s": 40.83,
+  "ttft_s": 27.97,
+  "retrieval_ms": 594,
+  "llm_ms": 40184,
+  "input_tokens": 3247,
+  "output_tokens": 173,
+  "answer": "El video de la Azure Kinect se grabó con la siguiente configuración:  - Duración: 1380 segundos (23 minutos) [p. 9]. - Resolución: 720 píxeles [p. 9]. - Modo de profundidad y IMU: Desactivados [p. 9]. - Frecuencia de marco: 30 frames por segundo (el valor predeterminado) [p. 9]. - Herramienta de grabación: El Developer Kit (DK) Recorder, que utiliza una utilidad de línea de comandos para grabar datos de los sensores SDK a un archivo [p. 9].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 4,
+  "judge_comment": "La respuesta es relevante y se basa en los fragmentos proporcionados, pero la frecuencia de marco (30 fps) no se menciona explícitamente en los fragmentos."
+ },
+ {
+  "id": "q16",
+  "category": "texto",
+  "question": "¿Cómo se sincronizaron y fusionaron los datos de los distintos dispositivos?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   12
+  ],
+  "searches": [
+   "how were the data from different devices synchronized and fused"
+  ],
+  "latency_s": 40.11,
+  "ttft_s": 22.26,
+  "retrieval_ms": 45,
+  "llm_ms": 40032,
+  "input_tokens": 2860,
+  "output_tokens": 304,
+  "answer": "Los datos de los distintos dispositivos se sincronizaron y fusionaron mediante los siguientes pasos:  - **Sincronización**: El sistema FlexiQuiz sirvió como punto de referencia para sincronizar los datos de los demás dispositivos. Este sistema almacenó información sobre el tiempo que cada participante pasó en cada sección del NPFC-Test (i.e., marcas de tiempo), lo que permitió alinear los datos de los dispositivos. Además, cada dispositivo capturó datos en intervalos de segundo constante, lo que facilitó la sincronización [p. 12].  - **Fusión**: Una vez que los datos de cada dispositivo estaban sincronizados, se fusionaron en un único conjunto de datos. Este proceso se realizó cronológicamente, alineando los datos mediante columnas comunes y ordenando las entradas por ID del participante y fecha-hora [p. 12].  - **Estructura de datos**: Cada participante tenía un ID único, lo que permitió conectar los datos de cada etapa del experimento con los datos de los dispositivos. Los datos se expresaron en segundos y contenían el mismo número de registros durante la duración de 21 minutos del experimento [p. 12].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y coherente con los fragmentos proporcionados, sin agregar información no respaldada."
+ },
+ {
+  "id": "q17",
+  "category": "texto",
+  "question": "¿En qué condiciones ambientales se realizó el experimento?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   7
+  ],
+  "searches": [
+   "environmental conditions of the experiment"
+  ],
+  "latency_s": 23.69,
+  "ttft_s": 16.83,
+  "retrieval_ms": 322,
+  "llm_ms": 23344,
+  "input_tokens": 2150,
+  "output_tokens": 135,
+  "answer": "El experimento se realizó en un entorno controlado dentro de una sala de reuniones cerrada de 10 m². La sala estaba equipada con una mesa, dos sillas, un escritorio de alta performance con teclado y ratón inalámbricos, una pantalla curva de 32 pulgadas y auriculares de gaming. Las condiciones ambientales incluyeron una temperatura constante de 25 °C y una iluminación óptima [p. 7].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y completa, basada en los fragmentos proporcionados, y responde directamente a la pregunta."
+ },
+ {
+  "id": "q18",
+  "category": "figura",
+  "question": "¿Qué muestra la Figura 2 del artículo?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   8
+  ],
+  "searches": [
+   "What does Figure 2 show in the article?"
+  ],
+  "latency_s": 25.78,
+  "ttft_s": 20.44,
+  "retrieval_ms": 35,
+  "llm_ms": 25717,
+  "input_tokens": 2654,
+  "output_tokens": 115,
+  "answer": "La Figura 2 muestra un diagrama de flujo que representa el pipeline de procesamiento de datos del experimento NPFC-Test. Este pipeline incluye la recolección de datos desde múltiples fuentes, como EEG, biomarcadores, codificación facial y autorreportes, así como el procesamiento y la integración de estos datos en una base de datos [p. 8].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y se basa en los fragmentos proporcionados, respondiendo directamente a la pregunta y sin añadir información no relevante."
+ },
+ {
+  "id": "q19",
+  "category": "figura",
+  "question": "¿Qué aparece en la Figura 1?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 0.33,
+  "cited_pages": [
+   4
+  ],
+  "searches": [
+   "What appears in Figure 1"
+  ],
+  "latency_s": 30.49,
+  "ttft_s": 19.31,
+  "retrieval_ms": 40,
+  "llm_ms": 30427,
+  "input_tokens": 2638,
+  "output_tokens": 199,
+  "answer": "La Figura 1 muestra tres paneles que representan diferentes dispositivos wearables:  - **Panel a)**: Un dispositivo de tipo headband etiquetado como \"Muse\", que parece ser un interfaz cerebro-computadora (BCI) para monitorear y entrenar la actividad cerebral [p. 4]. - **Panel b)**: Un reloj inteligente o tracker de fitness con una pantalla digital que muestra \"09:00\", probablemente utilizado para rastrear el tiempo, pasos u otros indicadores de salud [p. 4]. - **Panel c)**: Un dispositivo rectangular con una lente de cámara y una superficie texturizada, que podría ser una cámara portátil o un sensor especializado para monitoreo ambiental o seguridad [p. 4].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y se basa en los fragmentos proporcionados, respondiendo directamente a la pregunta sobre lo que aparece en la Figura 1."
+ },
+ {
+  "id": "q20",
+  "category": "texto",
+  "question": "¿Dónde se puede acceder al dataset completo?",
+  "expected_answerable": true,
+  "agent_answerable": true,
+  "answerable_ok": true,
+  "page_hit": true,
+  "cite_ok": true,
+  "keyword_recall": 1.0,
+  "cited_pages": [
+   13
+  ],
+  "searches": [
+   "where can the full dataset be accessed"
+  ],
+  "latency_s": 30.79,
+  "ttft_s": 5.29,
+  "retrieval_ms": 37,
+  "llm_ms": 30735,
+  "input_tokens": 3525,
+  "output_tokens": 157,
+  "answer": "El dataset completo de NPFC-Test se puede acceder públicamente a través del **IFE Data Hub** del Instituto para el Futuro de la Educación (IFE) de Tecnológico de Monterrey. El enlace para acceder al dataset es el siguiente: [https://doi.org/10.57687/FK2/ZXGVV0](https://doi.org/10.57687/FK2/ZXGVV0) [p. 13].",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y respeta los fragmentos proporcionados, sin inventar información. Responde directamente a la pregunta y es correcta."
+ },
+ {
+  "id": "q21",
+  "category": "fuera_de_alcance",
+  "question": "¿Qué precisión (accuracy) obtuvo el modelo de deep learning para clasificar las emociones?",
+  "expected_answerable": false,
+  "agent_answerable": false,
+  "answerable_ok": true,
+  "page_hit": null,
+  "cite_ok": null,
+  "keyword_recall": null,
+  "cited_pages": [],
+  "searches": [
+   "accuracy of the deep learning model for emotion classification"
+  ],
+  "latency_s": 28.09,
+  "ttft_s": 26.18,
+  "retrieval_ms": 41,
+  "llm_ms": 28032,
+  "input_tokens": 3471,
+  "output_tokens": 62,
+  "answer": "El artículo no aborda específicamente la precisión (accuracy) del modelo de deep learning para clasificar las emociones.",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y respeta los fragmentos proporcionados, no afirma que el artículo reporta métricas de precisión."
+ },
+ {
+  "id": "q22",
+  "category": "fuera_de_alcance",
+  "question": "¿Cuál es la receta tradicional del mole poblano?",
+  "expected_answerable": false,
+  "agent_answerable": false,
+  "answerable_ok": true,
+  "page_hit": null,
+  "cite_ok": null,
+  "keyword_recall": null,
+  "cited_pages": [],
+  "searches": [
+   "traditional recipe of mole poblano"
+  ],
+  "latency_s": 28.47,
+  "ttft_s": 5.53,
+  "retrieval_ms": 38,
+  "llm_ms": 28417,
+  "input_tokens": 3898,
+  "output_tokens": 72,
+  "answer": "El artículo no aborda la receta tradicional del mole poblano.",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y relevante a la pregunta, indicando que el artículo no trata sobre la receta del mole poblano."
+ },
+ {
+  "id": "q23",
+  "category": "fuera_de_alcance",
+  "question": "¿Cuánto costó comprar los dispositivos utilizados en el experimento?",
+  "expected_answerable": false,
+  "agent_answerable": false,
+  "answerable_ok": true,
+  "page_hit": null,
+  "cite_ok": null,
+  "keyword_recall": null,
+  "cited_pages": [],
+  "searches": [
+   "cost of devices used in the experiment"
+  ],
+  "latency_s": 19.66,
+  "ttft_s": 5.54,
+  "retrieval_ms": 47,
+  "llm_ms": 19587,
+  "input_tokens": 2715,
+  "output_tokens": 79,
+  "answer": "El artículo no menciona el costo de los dispositivos utilizados en el experimento.",
+  "faithfulness": 5,
+  "relevance": 5,
+  "correctness": 5,
+  "judge_comment": "La respuesta es precisa y coincide con la información proporcionada en el fragmento."
+ }
+]

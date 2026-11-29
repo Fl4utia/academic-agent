@@ -1,0 +1,341 @@
+[
+  {
+    "id": "q01",
+    "category": "texto",
+    "question": "¿Qué es el dataset NPFC-Test y en qué institución se creó?",
+    "expected_pages": [
+      1,
+      2
+    ],
+    "keywords": [
+      "Tecnol",
+      "Institute for the Future of Education|IFE|Instituto para el Futuro de la Educación"
+    ],
+    "reference": "Es un dataset multimodal (datos neuronales, fisiológicos, faciales y autorreportes) obtenido de un experimento en el Experiential Classroom / Living Lab del Institute for the Future of Education (IFE) del Tecnológico de Monterrey.",
+    "answerable": true,
+    "query_en": "NPFC-Test dataset institution where it was created"
+  },
+  {
+    "id": "q02",
+    "category": "texto",
+    "question": "¿Qué significan las siglas NPFC?",
+    "expected_pages": [
+      2,
+      14
+    ],
+    "keywords": [
+      "neuron",
+      "physiolog|fisiol",
+      "facial"
+    ],
+    "reference": "Neuronal, Physiological, and Facial Coding (neuronal, fisiológico y codificación facial).",
+    "answerable": true,
+    "query_en": "NPFC acronym meaning"
+  },
+  {
+    "id": "q03",
+    "category": "texto",
+    "question": "¿Cuánto dura la prueba digital y en cuántas secciones está dividida?",
+    "expected_pages": [
+      3,
+      5
+    ],
+    "keywords": [
+      "20",
+      "22"
+    ],
+    "reference": "Es una prueba digital de 20 minutos dividida en 22 secciones.",
+    "answerable": true,
+    "query_en": "digital test duration number of sections"
+  },
+  {
+    "id": "q04",
+    "category": "texto",
+    "question": "¿Qué dispositivos multimodales se utilizaron en el experimento?",
+    "expected_pages": [
+      4,
+      5
+    ],
+    "keywords": [
+      "Muse",
+      "EmbracePlus",
+      "Kinect"
+    ],
+    "reference": "La diadema EEG Muse 2 (InteraXon), el smartwatch Empatica EmbracePlus y la cámara Azure Kinect de Microsoft.",
+    "answerable": true,
+    "query_en": "multimodal devices used in the experiment"
+  },
+  {
+    "id": "q05",
+    "category": "tabla",
+    "question": "¿Cuántos participantes hubo y cuál fue su edad promedio?",
+    "expected_pages": [
+      5
+    ],
+    "keywords": [
+      "41",
+      "23.2|23,2"
+    ],
+    "reference": "41 participantes con una edad promedio de 23.2 años (Tabla 2).",
+    "answerable": true,
+    "query_en": "number of participants average age"
+  },
+  {
+    "id": "q06",
+    "category": "tabla",
+    "question": "¿Qué porcentaje de los participantes usaba lentes durante la sesión y cuál fue la distribución por género?",
+    "expected_pages": [
+      5
+    ],
+    "keywords": [
+      "56",
+      "44"
+    ],
+    "reference": "56% usaba lentes (44% no). Género: 44% mujeres y 56% hombres (Tabla 2).",
+    "answerable": true,
+    "query_en": "eyeglass use during session gender distribution"
+  },
+  {
+    "id": "q07",
+    "category": "tabla",
+    "question": "¿Qué preguntas de autorreporte se hacían después de cada tarea y con qué escala se respondían?",
+    "expected_pages": [
+      6,
+      7
+    ],
+    "keywords": [
+      "Likert",
+      "alert|alerta",
+      "enjoy|disfrut"
+    ],
+    "reference": "Tres preguntas en escala Likert de cinco puntos: qué tan alerta se sintió, cuánto disfrutó la tarea y si la tarea demandó un alto nivel de concentración (Tabla 3).",
+    "answerable": true,
+    "query_en": "self-report questions after each task Likert scale"
+  },
+  {
+    "id": "q08",
+    "category": "texto",
+    "question": "¿En qué consiste la tarea de matemáticas del NPFC-Test?",
+    "expected_pages": [
+      5
+    ],
+    "keywords": [
+      "128",
+      "minut|60"
+    ],
+    "reference": "Calcular los números de una serie en orden descendente (128, 121, 114, 107, 100...) en un tiempo máximo de un minuto.",
+    "answerable": true,
+    "query_en": "mathematics task descending series"
+  },
+  {
+    "id": "q09",
+    "category": "texto",
+    "question": "¿Qué estímulo auditivo se utilizó y cuánto duró?",
+    "expected_pages": [
+      6
+    ],
+    "keywords": [
+      "himno|anthem",
+      "2:37|2 min|37"
+    ],
+    "reference": "Se reprodujo el himno de la institución durante 2 minutos y 37 segundos.",
+    "answerable": true,
+    "query_en": "auditory stimulation anthem duration"
+  },
+  {
+    "id": "q10",
+    "category": "texto",
+    "question": "¿Cuáles son las preguntas de investigación que plantea el artículo?",
+    "expected_pages": [
+      3
+    ],
+    "keywords": [
+      "valence|valencia",
+      "arousal|activaci|excitaci",
+      "concentra"
+    ],
+    "reference": "Cuatro preguntas: si la codificación facial se asocia con la valencia autorreportada; si la actividad fisiológica se asocia con el arousal; si la actividad neuronal se asocia con la concentración; y si la valencia y el arousal autorreportados se asocian con las emociones inferidas por algoritmos de codificación facial.",
+    "answerable": true,
+    "query_en": "research questions"
+  },
+  {
+    "id": "q11",
+    "category": "texto",
+    "question": "¿Qué aplicación se usó para grabar los datos de la diadema Muse 2 y con qué frecuencia medía?",
+    "expected_pages": [
+      9
+    ],
+    "keywords": [
+      "Mind Monitor",
+      "260"
+    ],
+    "reference": "La app Mind Monitor vía Bluetooth; el dispositivo hacía aproximadamente 260 mediciones por segundo y guardaba archivos CSV.",
+    "answerable": true,
+    "query_en": "Muse 2 recording app Mind Monitor measurements per second"
+  },
+  {
+    "id": "q12",
+    "category": "texto",
+    "question": "¿Cómo se procesó la actividad electrodérmica (EDA) del EmbracePlus?",
+    "expected_pages": [
+      10
+    ],
+    "keywords": [
+      "4",
+      "promedio|media|mean|average"
+    ],
+    "reference": "La EDA se muestrea a ~4 Hz (4 muestras por segundo); se agregaron los datos por segundo usando la media aritmética para obtener 1 muestra por segundo.",
+    "answerable": true,
+    "query_en": "electrodermal activity EDA processing sampling frequency"
+  },
+  {
+    "id": "q13",
+    "category": "texto",
+    "question": "¿Cómo se obtuvo la frecuencia cardiaca de los participantes?",
+    "expected_pages": [
+      10,
+      11
+    ],
+    "keywords": [
+      "BVP|volum",
+      "biosppy|biospy"
+    ],
+    "reference": "Se calculó a partir de la señal de pulso de volumen sanguíneo (BVP, sensor PPG) con el paquete de Python biosppy (biosppy.signals.bvp), obteniendo la frecuencia cardiaca por segundo.",
+    "answerable": true,
+    "query_en": "heart rate obtained from BVP"
+  },
+  {
+    "id": "q14",
+    "category": "texto",
+    "question": "¿Qué algoritmos de Py-Feat se usaron para detectar emociones y qué emociones detectan?",
+    "expected_pages": [
+      12,
+      13
+    ],
+    "keywords": [
+      "resmasknet",
+      "svm",
+      "neutral"
+    ],
+    "reference": "ResMaskNet (probabilidad por emoción) y SVM (detección binaria 0/1). Siete emociones: enojo, asco, miedo, felicidad, tristeza, sorpresa y neutralidad.",
+    "answerable": true,
+    "query_en": "Py-Feat emotion detection algorithms resmasknet svm"
+  },
+  {
+    "id": "q15",
+    "category": "texto",
+    "question": "¿Con qué configuración se grabó el video de la Azure Kinect?",
+    "expected_pages": [
+      9
+    ],
+    "keywords": [
+      "1380|23 min",
+      "720",
+      "30"
+    ],
+    "reference": "Duración de 1380 s (23 min), calidad 720p, 30 fps por defecto, con el modo de profundidad y la IMU desactivados, usando el DK Recorder; luego se muestreó 1 frame por segundo.",
+    "answerable": true,
+    "query_en": "Azure Kinect video recording parameters"
+  },
+  {
+    "id": "q16",
+    "category": "texto",
+    "question": "¿Cómo se sincronizaron y fusionaron los datos de los distintos dispositivos?",
+    "expected_pages": [
+      12
+    ],
+    "keywords": [
+      "FlexiQuiz",
+      "timestamp|marca de tiempo|marcas de tiempo|segundo"
+    ],
+    "reference": "FlexiQuiz (que guarda los tiempos de cada sección) sirvió como referencia; todos los datos se llevaron a intervalos de un segundo y se unieron por ID de participante y timestamp, ordenando cronológicamente.",
+    "answerable": true,
+    "query_en": "data fusion synchronization timestamps"
+  },
+  {
+    "id": "q17",
+    "category": "texto",
+    "question": "¿En qué condiciones ambientales se realizó el experimento?",
+    "expected_pages": [
+      7
+    ],
+    "keywords": [
+      "10",
+      "25"
+    ],
+    "reference": "En una sala cerrada de 10 m² con escritorio, PC de alto rendimiento, pantalla curva de 32 pulgadas y audífonos, a temperatura constante de 25 °C e iluminación óptima.",
+    "answerable": true,
+    "query_en": "experimental room environment temperature"
+  },
+  {
+    "id": "q18",
+    "category": "figura",
+    "question": "¿Qué muestra la Figura 2 del artículo?",
+    "expected_pages": [
+      8
+    ],
+    "keywords": [
+      "pipeline|flujo|proces"
+    ],
+    "reference": "El pipeline de procesamiento de datos: recolección, extracción, procesamiento y fusión de los datos de FlexiQuiz, EEG, biomarcadores y codificación facial.",
+    "answerable": true,
+    "query_en": "Figure 2 data processing pipeline"
+  },
+  {
+    "id": "q19",
+    "category": "figura",
+    "question": "¿Qué aparece en la Figura 1?",
+    "expected_pages": [
+      4
+    ],
+    "keywords": [
+      "Muse",
+      "EmbracePlus",
+      "Kinect"
+    ],
+    "reference": "Fotografías de los tres dispositivos: (a) Muse 2, (b) Empatica EmbracePlus y (c) Azure Kinect.",
+    "answerable": true,
+    "query_en": "Figure 1 devices"
+  },
+  {
+    "id": "q20",
+    "category": "texto",
+    "question": "¿Dónde se puede acceder al dataset completo?",
+    "expected_pages": [
+      13
+    ],
+    "keywords": [
+      "Data Hub|10.57687"
+    ],
+    "reference": "En el IFE Data Hub del Institute for the Future of Education: https://doi.org/10.57687/FK2/ZXGVV0.",
+    "answerable": true,
+    "query_en": "dataset availability access link"
+  },
+  {
+    "id": "q21",
+    "category": "fuera_de_alcance",
+    "question": "¿Qué precisión (accuracy) obtuvo el modelo de deep learning para clasificar las emociones?",
+    "expected_pages": [],
+    "keywords": [],
+    "reference": "El artículo no reporta métricas de precisión de clasificación; es un descriptor de datos y no entrena ni evalúa modelos.",
+    "answerable": false
+  },
+  {
+    "id": "q22",
+    "category": "fuera_de_alcance",
+    "question": "¿Cuál es la receta tradicional del mole poblano?",
+    "expected_pages": [],
+    "keywords": [],
+    "reference": "El artículo no trata ese tema.",
+    "answerable": false
+  },
+  {
+    "id": "q23",
+    "category": "fuera_de_alcance",
+    "question": "¿Cuánto costó comprar los dispositivos utilizados en el experimento?",
+    "expected_pages": [],
+    "keywords": [],
+    "reference": "El artículo no menciona costos de los dispositivos.",
+    "answerable": false
+  }
+]

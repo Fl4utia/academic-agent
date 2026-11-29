@@ -1,0 +1,41 @@
+{
+ "answers": [
+  {
+   "question": "¿Qué dispositivos multimodales se utilizaron en el experimento?",
+   "miss_ms": 24627,
+   "hit_ms": 8,
+   "second_was_cached": true
+  },
+  {
+   "question": "¿Cuántos participantes hubo y cuál fue su edad promedio?",
+   "miss_ms": 15798,
+   "hit_ms": 7,
+   "second_was_cached": true
+  },
+  {
+   "question": "¿Qué estímulo auditivo se utilizó y cuánto duró?",
+   "miss_ms": 19103,
+   "hit_ms": 9,
+   "second_was_cached": true
+  },
+  {
+   "question": "¿Cómo se obtuvo la frecuencia cardiaca de los participantes?",
+   "miss_ms": 24356,
+   "hit_ms": 5,
+   "second_was_cached": true
+  },
+  {
+   "question": "¿Qué algoritmos de Py-Feat se usaron para detectar emociones?",
+   "miss_ms": 19042,
+   "hit_ms": 6,
+   "second_was_cached": true
+  }
+ ],
+ "answer_miss_avg_ms": 20585,
+ "answer_hit_avg_ms": 7,
+ "speedup_x": 2940.7,
+ "embeddings": {
+  "miss_ms": 94.3,
+  "hit_ms": 0.7
+ }
+}

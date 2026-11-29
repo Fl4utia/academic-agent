@@ -1,17 +1,31 @@
 name: academic-agent
 
 # ══════════════════════════════════════════════════════════════════════════
-# Apple Silicon (M1/M2/M3) · 8 GB RAM
+# Apple Silicon (probado en MacBook Air M4 · 24 GB RAM · Colima 8 CPU / 14 GB)
 # ──────────────────────────────────────────────────────────────────────────
-# • Ollama corre NATIVO en Mac (accede a Metal GPU).
-#   Los contenedores lo alcanzan vía host.docker.internal:11434
-# • vLLM se omite (requiere CUDA).  Ollama sirve tanto el LLM como
-#   los embeddings (nomic-embed-text) mediante su API OpenAI-compatible.
-# • OpenSearch y Redis con heap reducido para 8 GB de RAM unificada.
+# • vLLM corre en Docker con la imagen oficial de CPU ARM64 (no hay CUDA en Mac):
+#     - vllm-embed  → nvidia/Nemotron-3-Embed-1B-BF16   (embeddings, 2048 dim)
+#     - vllm-rerank → nvidia/llama-nemotron-rerank-1b-v2 (reranking, perfil opcional)
+#   Son modelos de 1B en float16 (en este CPU es ~40% más rápido que bfloat16).
+# • Ollama corre NATIVO en macOS para usar la GPU (Metal); en Docker no hay GPU.
+#   Sirve el LLM (qwen3:8b) y el VLM de la ingesta (qwen2.5vl:7b).
+#   Los contenedores lo alcanzan en host.docker.internal:11434.
 #
-# Uso:
-#   docker compose -f docker-compose.mac.yml --env-file .env.mac <cmd>
+# Uso (con COMPOSE_FILE=docker-compose.mac.yml en .env):
+#   docker compose up -d --build      ← levanta TODO, incluida la ingesta automática
 # ══════════════════════════════════════════════════════════════════════════
+
+x-vllm-cpu: &vllm-cpu
+  image: ${VLLM_CPU_IMAGE:-public.ecr.aws/q9t5s3a7/vllm-arm64-cpu-release-repo:latest}
+  environment:
+    HF_TOKEN: ${HF_TOKEN:-}
+    VLLM_CPU_KVCACHE_SPACE: "1"      # GiB de KV-cache (modelos de pooling: casi nada)
+    VLLM_CPU_OMP_THREADS_BIND: "auto"
+  shm_size: 1g
+  volumes:
+    - hf_cache:/root/.cache/huggingface
+    - ./vllm:/templates:ro
+  restart: unless-stopped
 
 services:
   # ---------------------------------------------------------------- datos
@@ -27,6 +41,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U agent -d agent"]
       interval: 5s
       retries: 20
+    restart: unless-stopped
 
   redis:
     image: redis:7-alpine
@@ -37,6 +52,7 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       retries: 20
+    restart: unless-stopped
 
   opensearch:
     image: opensearchproject/opensearch:${OPENSEARCH_VERSION:-2.19.1}
@@ -45,7 +61,7 @@ services:
       bootstrap.memory_lock: "true"
       DISABLE_SECURITY_PLUGIN: "true"
       DISABLE_INSTALL_DEMO_CONFIG: "true"
-      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m   # reducido (8 GB unif.)
+      OPENSEARCH_JAVA_OPTS: -Xms768m -Xmx768m
     ulimits:
       memlock: { soft: -1, hard: -1 }
       nofile: { soft: 65536, hard: 65536 }
@@ -55,6 +71,7 @@ services:
       test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -qv '\"status\":\"red\"'"]
       interval: 10s
       retries: 30
+    restart: unless-stopped
 
   opensearch-dashboards:
     profiles: ["tools"]
@@ -65,24 +82,45 @@ services:
     ports: ["5601:5601"]
     depends_on: [opensearch]
 
-  # ----------------------------------------------------------------- app
-  backend:
-    build: ./backend
-    env_file: .env.mac
-    volumes: ["./data:/data"]
-    ports: ["8000:8000"]
-    depends_on:
-      postgres: { condition: service_healthy }
-      redis: { condition: service_healthy }
-      opensearch: { condition: service_healthy }
-    restart: unless-stopped
+  # --------------------------------------------------------------- modelos (vLLM CPU)
+  vllm-embed:
+    <<: *vllm-cpu
+    command: >
+      --model ${EMBED_MODEL:-nvidia/Nemotron-3-Embed-1B-BF16}
+      --runner pooling --trust-remote-code --dtype float16
+      --max-model-len 2048
+    ports: ["8001:8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      start_period: 60s
+      retries: 60
 
-  ingest:
-    profiles: ["ingest"]
+  vllm-rerank:  # opcional: `docker compose --profile rerank up -d` y RERANK_ENABLED=true
+    <<: *vllm-cpu
+    profiles: ["rerank"]
+    command: >
+      --model ${RERANK_MODEL:-nvidia/llama-nemotron-rerank-1b-v2}
+      --runner pooling --trust-remote-code --dtype float16
+      --max-model-len 1024
+      --chat-template /templates/nemotron-rerank.jinja
+    ports: ["8003:8000"]
+    # Arranca después de la ingesta: así Docling y este modelo no compiten por RAM.
+    depends_on:
+      ingest: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      start_period: 60s
+      retries: 60
+
+  # ----------------------------------------------------------------- app
+  ingest:  # corre una vez: si el índice ya tiene datos, termina enseguida
     build:
       context: ./backend
       dockerfile: Dockerfile.ingest
-    env_file: .env.mac
+    command: ["python", "-m", "app.ingest", "/data/papers", "--if-empty"]
+    env_file: .env
     volumes:
       - ./data:/data
       - hf_cache:/root/.cache/huggingface
@@ -90,18 +128,41 @@ services:
       opensearch: { condition: service_healthy }
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
+      vllm-embed: { condition: service_healthy }
+    restart: "no"
+
+  backend:
+    build: ./backend
+    env_file: .env
+    volumes:
+      - ./data:/data
+      - ./eval:/eval
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      opensearch: { condition: service_healthy }
+      vllm-embed: { condition: service_healthy }
+      ingest: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')"]
+      interval: 10s
+      retries: 30
+    restart: unless-stopped
 
   frontend:
     build: ./frontend
     ports: ["8080:80"]
-    depends_on: [backend]
+    depends_on:
+      backend: { condition: service_healthy }
     restart: unless-stopped
 
   ngrok:
     profiles: ["public"]
     image: ngrok/ngrok:latest
     command: ["http", "frontend:80", "--log", "stdout"]
-    env_file: .env.mac
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
     ports: ["4040:4040"]
     depends_on: [frontend]
 
@@ -110,3 +171,4 @@ volumes:
   redis_data:
   os_data:
   hf_cache:
+    name: academic-agent-hf-cache   # compartido con descargas previas de modelos
